@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Safety Test | खाद्य सुरक्षा परीक्षा</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #1a3c6e;
+  --primary-light: #2a5ba8;
+  --accent: #e8a020;
+  --accent-light: #fef3e2;
+  --success: #2a9d5c;
+  --success-light: #e6f8ee;
+  --danger: #d94f3d;
+  --danger-light: #fdf0ef;
+  --bg: #f0f4fa;
+  --card: #ffffff;
+  --text: #1a2340;
+  --muted: #6b7a99;
+  --border: #d0d9ed;
+  --shadow: 0 4px 24px rgba(26,60,110,0.10);
+  --font-hi: 'Noto Sans Devanagari', sans-serif;
+  --font-en: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: var(--font-en);
+}
+
+body.lang-hi { font-family: var(--font-hi); }
+
+/* ─── LANGUAGE SCREEN ─────────────────────────── */
+#lang-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #0d2548 0%, #1a3c6e 50%, #1a5b8c 100%);
+  padding: 20px;
+}
+
+.lang-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 28px;
+  padding: 52px 48px;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+  backdrop-filter: blur(12px);
+}
+
+.lang-logo {
+  font-size: 52px;
+  margin-bottom: 20px;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.lang-title-en {
+  font-family: var(--font-en);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.lang-title-hi {
+  font-family: var(--font-hi);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 36px;
+}
+
+.lang-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 32px;
+  font-family: var(--font-en);
+}
+
+.lang-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.lang-btn {
+  padding: 22px 16px;
+  border-radius: 18px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: all 0.25s;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.lang-btn:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+.lang-btn .flag { font-size: 2.4rem; display: block; margin-bottom: 10px; }
+.lang-btn .lang-name { font-size: 1.15rem; font-weight: 700; display: block; }
+.lang-btn .lang-sub { font-size: 0.78rem; opacity: 0.65; margin-top: 4px; display: block; }
+
+.lang-btn.hi-btn .lang-name { font-family: var(--font-hi); }
+.lang-btn.en-btn .lang-name { font-family: var(--font-en); }
+
+.lang-btn.selected, .lang-btn:active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a2340;
+}
+
+/* ─── HEADER ──────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, #1a3c6e 0%, #0d2548 100%);
+  color: white;
+  padding: 22px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-left { display: flex; align-items: center; gap: 14px; }
+.header-icon {
+  width: 48px; height: 48px;
+  background: var(--accent);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+header h1 { font-size: 1.35rem; font-weight: 700; }
+header p { font-size: 0.8rem; opacity: 0.65; margin-top: 2px; }
+
+.lang-switch-btn {
+  padding: 8px 18px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.lang-switch-btn:hover { background: rgba(255,255,255,0.22); }
+
+/* ─── SCREENS ─────────────────────────────────── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ─── START SCREEN ────────────────────────────── */
+#start-screen { max-width: 680px; margin: 44px auto; padding: 0 20px; }
+
+.info-card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 40px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.info-card h2 { font-size: 1.35rem; color: var(--primary); margin-bottom: 18px; }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin: 22px 0;
+}
+.stat-box {
+  background: var(--bg); border-radius: 12px;
+  padding: 18px; text-align: center; border: 1px solid var(--border);
+}
+.stat-box .num { font-size: 1.9rem; font-weight: 700; color: var(--primary); font-family: var(--font-en); }
+.stat-box .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+.rules { margin: 18px 0; }
+.rules li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 7px 0; font-size: 0.88rem;
+  border-bottom: 1px solid #eef1f8; color: var(--muted);
+}
+.rules li:last-child { border-bottom: none; }
+.rules li .dot { color: var(--accent); font-size: 1.1rem; flex-shrink: 0; }
+
+.name-input {
+  width: 100%; padding: 14px 18px;
+  font-size: 1rem; font-family: inherit;
+  border: 2px solid var(--border); border-radius: 12px;
+  outline: none; transition: border-color 0.2s;
+  margin-bottom: 14px; color: var(--text);
+  background: var(--bg);
+}
+.name-input:focus { border-color: var(--primary); background: white; }
+
+.btn-start {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white; border: none; border-radius: 12px;
+  font-size: 1rem; font-family: inherit; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+  box-shadow: 0 4px 16px rgba(26,60,110,0.3);
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(26,60,110,0.38); }
+
+/* ─── QUIZ SCREEN ─────────────────────────────── */
+#quiz-screen { max-width: 800px; margin: 28px auto; padding: 0 20px 40px; }
+
+.quiz-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+.q-counter { font-size: 0.85rem; color: var(--muted); font-weight: 500; font-family: var(--font-en); }
+.q-counter span { color: var(--primary); font-weight: 700; font-size: 1rem; }
+
+.timer-box {
+  background: var(--primary); color: white;
+  padding: 7px 18px; border-radius: 30px;
+  font-size: 0.95rem; font-weight: 700; letter-spacing: 1px;
+  font-family: var(--font-en);
+}
+.timer-box.warning { background: var(--danger); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+.progress-bar {
+  height: 7px; background: var(--border);
+  border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #f0b840);
+  border-radius: 10px; transition: width 0.4s ease;
+}
+
+.question-card {
+  background: var(--card); border-radius: 20px;
+  padding: 34px 38px; box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  animation: fadeSlide 0.3s ease;
+}
+@keyframes fadeSlide { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.q-type-badge {
+  display: inline-block; padding: 4px 12px;
+  border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 14px; font-family: var(--font-en);
+}
+.badge-single { background: #e8f0fb; color: var(--primary); }
+.badge-multi  { background: var(--accent-light); color: #b07a0a; }
+.badge-tf     { background: var(--success-light); color: #1a7a46; }
+
+.q-text { font-size: 1.06rem; font-weight: 600; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
+
+.options-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+.option-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 17px; border: 2px solid var(--border);
+  border-radius: 12px; cursor: pointer; transition: all 0.18s;
+  background: var(--bg); user-select: none;
+}
+.option-item:hover:not(.disabled) { border-color: var(--primary); background: #e8f0fb; }
+.option-item.selected { border-color: var(--primary); background: #e8f0fb; }
+.option-item.correct  { border-color: var(--success); background: var(--success-light); }
+.option-item.wrong    { border-color: var(--danger); background: var(--danger-light); }
+.option-item.missed   { border-color: var(--success); background: var(--success-light); opacity: 0.75; }
+.option-item.disabled { cursor: default; }
+
+.opt-circle {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--border); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 0.73rem; font-weight: 700; flex-shrink: 0;
+  color: var(--muted); transition: all 0.18s; font-family: var(--font-en);
+}
+.option-item.selected .opt-circle { border-color: var(--primary); color: var(--primary); background: white; }
+.option-item.correct  .opt-circle { border-color: var(--success); color: white; background: var(--success); }
+.option-item.wrong    .opt-circle { border-color: var(--danger);  color: white; background: var(--danger); }
+.option-item.missed   .opt-circle { border-color: var(--success); color: white; background: var(--success); }
+
+.opt-checkbox {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.18s;
+}
+.option-item.selected .opt-checkbox { border-color: var(--primary); background: var(--primary); }
+.option-item.selected .opt-checkbox::after { content:'✓'; color:white; font-size:11px; font-weight:bold; }
+.option-item.correct  .opt-checkbox { border-color: var(--success); background: var(--success); }
+.option-item.correct  .opt-checkbox::after { content:'✓'; color:white; font-size:11px; font-weight:bold; }
+.option-item.wrong    .opt-checkbox { border-color: var(--danger); background: var(--danger); }
+.option-item.wrong    .opt-checkbox::after { content:'✗'; color:white; font-size:11px; font-weight:bold; }
+.option-item.missed   .opt-checkbox { border-color: var(--success); background: var(--success); }
+.option-item.missed   .opt-checkbox::after { content:'✓'; color:white; font-size:11px; font-weight:bold; }
+
+.opt-text { font-size: 0.94rem; line-height: 1.55; }
+
+.feedback-box {
+  margin-top: 16px; padding: 13px 17px;
+  border-radius: 10px; font-size: 0.88rem; line-height: 1.6; display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.correct-fb { background: var(--success-light); color: #1a5c35; border-left: 4px solid var(--success); }
+.feedback-box.wrong-fb   { background: var(--danger-light);  color: #8c2318; border-left: 4px solid var(--danger); }
+
+.q-actions {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 22px; gap: 12px;
+}
+.btn-skip, .btn-next {
+  padding: 12px 26px; border-radius: 10px;
+  font-size: 0.9rem; font-family: inherit; font-weight: 600;
+  cursor: pointer; transition: all 0.15s; border: none;
+}
+.btn-skip { background: var(--bg); color: var(--muted); border: 2px solid var(--border); }
+.btn-skip:hover { border-color: var(--muted); }
+.btn-next { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; box-shadow: 0 4px 14px rgba(26,60,110,0.25); }
+.btn-next:hover { transform: translateY(-1px); }
+.btn-next:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* ─── RESULT SCREEN ───────────────────────────── */
+#result-screen { max-width: 680px; margin: 40px auto; padding: 0 20px 60px; }
+
+.result-card {
+  background: var(--card); border-radius: 24px;
+  padding: 48px 40px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); text-align: center;
+}
+.score-ring {
+  width: 150px; height: 150px; border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 22px; font-weight: 700;
+}
+.score-ring.pass { background: linear-gradient(135deg, #2a9d5c, #1a7a46); color: white; }
+.score-ring.fail { background: linear-gradient(135deg, #d94f3d, #b03020); color: white; }
+.score-ring .pct { font-size: 2.4rem; font-family: var(--font-en); }
+.score-ring .lbl { font-size: 0.78rem; opacity: 0.85; }
+.result-card h2 { font-size: 1.4rem; margin-bottom: 6px; }
+.result-card .student-name { color: var(--muted); margin-bottom: 22px; font-size: 0.9rem; }
+
+.result-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 12px; margin: 22px 0;
+}
+.rs-box { padding: 15px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); }
+.rs-box .rs-num { font-size: 1.6rem; font-weight: 700; font-family: var(--font-en); }
+.rs-box .rs-lbl { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+.rs-box.green .rs-num { color: var(--success); }
+.rs-box.red   .rs-num { color: var(--danger); }
+.rs-box.blue  .rs-num { color: var(--primary); }
+
+.verdict-msg {
+  padding: 15px 22px; border-radius: 12px;
+  font-size: 0.96rem; font-weight: 500; margin: 18px 0;
+}
+.verdict-msg.pass { background: var(--success-light); color: #1a5c35; }
+.verdict-msg.fail { background: var(--danger-light);  color: #8c2318; }
+
+.btn-review, .btn-restart {
+  padding: 12px 26px; border-radius: 10px;
+  font-size: 0.9rem; font-family: inherit; font-weight: 600;
+  cursor: pointer; transition: all 0.15s; border: none; margin: 5px;
+}
+.btn-review  { background: var(--bg); color: var(--primary); border: 2px solid var(--primary); }
+.btn-restart { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; box-shadow: 0 4px 14px rgba(26,60,110,0.25); }
+
+/* ─── REVIEW SCREEN ───────────────────────────── */
+#review-screen { max-width: 800px; margin: 30px auto; padding: 0 20px 60px; }
+.review-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+}
+.review-header h2 { font-size: 1.15rem; color: var(--primary); }
+.btn-back {
+  padding: 9px 18px; border-radius: 8px;
+  border: 2px solid var(--border); background: var(--card);
+  font-family: inherit; font-weight: 600; cursor: pointer; color: var(--muted);
+}
+.review-card {
+  background: var(--card); border-radius: 14px;
+  padding: 22px 26px; margin-bottom: 12px;
+  border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(26,60,110,0.05);
+}
+.review-card.rev-correct { border-left: 4px solid var(--success); }
+.review-card.rev-wrong   { border-left: 4px solid var(--danger); }
+.review-card.rev-skipped { border-left: 4px solid var(--muted); }
+.rev-q   { font-size: 0.93rem; font-weight: 600; margin-bottom: 8px; }
+.rev-tag { font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; display: inline-block; margin-bottom: 6px; font-family: var(--font-en); }
+.rev-tag.correct { background: var(--success-light); color: #1a7a46; }
+.rev-tag.wrong   { background: var(--danger-light);  color: #8c2318; }
+.rev-tag.skipped { background: var(--bg); color: var(--muted); }
+.rev-ans { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+.rev-ans strong { color: var(--text); }
+
+@media(max-width:600px){
+  .lang-card { padding: 36px 24px; }
+  .lang-title-en { font-size: 1.5rem; }
+  .info-card,.question-card,.result-card { padding: 24px 18px; }
+  .stats-grid,.result-stats { grid-template-columns: repeat(2,1fr); }
+  .q-text { font-size: 0.97rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     LANGUAGE SELECTION
+════════════════════════════════════════════════ -->
+<div id="lang-screen">
+  <div class="lang-card">
+    <span class="lang-logo">🍽️</span>
+    <div class="lang-title-en">Food Safety Test</div>
+    <div class="lang-title-hi">खाद्य सुरक्षा परीक्षा</div>
+    <div class="lang-subtitle">Select your preferred language to begin</div>
+    <div class="lang-buttons">
+      <button class="lang-btn en-btn" onclick="selectLang('en')">
+        <span class="flag">🇬🇧</span>
+        <span class="lang-name">English</span>
+        <span class="lang-sub">Food Safety & Hygiene</span>
+      </button>
+      <button class="lang-btn hi-btn" onclick="selectLang('hi')">
+        <span class="flag">🇮🇳</span>
+        <span class="lang-name" style="font-family:'Noto Sans Devanagari',sans-serif">हिंदी</span>
+        <span class="lang-sub" style="font-family:'Noto Sans Devanagari',sans-serif">खाद्य सुरक्षा</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MAIN APP (header + screens)
+════════════════════════════════════════════════ -->
+<div id="app" style="display:none">
+
+<header>
+  <div class="header-left">
+    <div class="header-icon">🍽️</div>
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p id="hdr-sub"></p>
+    </div>
+  </div>
+  <button class="lang-switch-btn" onclick="switchLang()" id="lang-switch-btn"></button>
+</header>
+
+<!-- START -->
+<div id="start-screen" class="screen">
+  <div style="max-width:680px;margin:44px auto;padding:0 20px">
+    <div class="info-card">
+      <h2 id="start-welcome"></h2>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="num">75</div><div class="lbl" id="stat-q"></div></div>
+        <div class="stat-box"><div class="num">60</div><div class="lbl" id="stat-t"></div></div>
+        <div class="stat-box"><div class="num">60%</div><div class="lbl" id="stat-p"></div></div>
+      </div>
+      <ul class="rules" id="rules-list"></ul>
+      <input class="name-input" id="student-name" type="text" />
+      <button class="btn-start" id="btn-start" onclick="startQuiz()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-screen" class="screen">
+  <div style="max-width:800px;margin:28px auto;padding:0 20px 40px">
+    <div class="quiz-topbar">
+      <div class="q-counter" id="q-counter-display"></div>
+      <div class="timer-box" id="timer">⏱ 60:00</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="question-card">
+      <span class="q-type-badge" id="q-badge"></span>
+      <div class="q-text" id="q-text"></div>
+      <ul class="options-list" id="options-list"></ul>
+      <div class="feedback-box" id="feedback-box"></div>
+      <div class="q-actions">
+        <button class="btn-skip" id="btn-skip" onclick="skipQuestion()"></button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result-screen" class="screen">
+  <div style="max-width:680px;margin:40px auto;padding:0 20px 60px">
+    <div class="result-card">
+      <div class="score-ring" id="score-ring">
+        <div class="pct" id="score-pct">0%</div>
+        <div class="lbl" id="score-lbl"></div>
+      </div>
+      <h2 id="verdict-title"></h2>
+      <div class="student-name" id="result-name"></div>
+      <div class="result-stats">
+        <div class="rs-box green"><div class="rs-num" id="r-correct">0</div><div class="rs-lbl" id="r-correct-lbl"></div></div>
+        <div class="rs-box red">  <div class="rs-num" id="r-wrong">0</div>  <div class="rs-lbl" id="r-wrong-lbl"></div></div>
+        <div class="rs-box blue"> <div class="rs-num" id="r-skipped">0</div><div class="rs-lbl" id="r-skipped-lbl"></div></div>
+      </div>
+      <div class="verdict-msg" id="verdict-msg"></div>
+      <div>
+        <button class="btn-review"  id="btn-review"  onclick="showReview()"></button>
+        <button class="btn-restart" id="btn-restart" onclick="restartQuiz()"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW -->
+<div id="review-screen" class="screen">
+  <div style="max-width:800px;margin:30px auto;padding:0 20px 60px">
+    <div class="review-header">
+      <h2 id="review-title"></h2>
+      <button class="btn-back" id="btn-back" onclick="showResult()"></button>
+    </div>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+/* ══════════════════════════════════════════════
+   TRANSLATIONS
+════════════════════════════════════════════════ */
+const T = {
+  en: {
+    hdrTitle: 'Food Safety Test Portal',
+    hdrSub: 'Food Safety & Hygiene Examination',
+    langSwitch: '🇮🇳 हिंदी में बदलें',
+    welcome: 'Welcome to the Examination 🎓',
+    statQ: 'Total Questions',
+    statT: 'Minutes',
+    statP: 'Pass Mark',
+    rules: [
+      'For MCQ questions, select only ONE correct option.',
+      'For multi-select questions, select ALL correct answers.',
+      'For True/False questions, select Yes/No or True/False.',
+      'A score of 60% or above is considered a pass.',
+    ],
+    namePH: 'Enter your name',
+    startBtn: 'Start Examination →',
+    badgeSingle: 'Single Choice',
+    badgeMulti: 'Multiple Choice',
+    badgeTF: 'True / False',
+    skipBtn: 'Skip ⟶',
+    nextBtn: 'Next Question →',
+    submitBtn: 'Submit →',
+    feedCorrect: '✅ Correct! Well done.',
+    feedWrong: '❌ Incorrect. Correct answer: ',
+    scoreLbl: 'Score Obtained',
+    passTitle: '🎉 Passed!',
+    failTitle: '❌ Failed',
+    resultOf: "'s Result",
+    correctLbl: 'Correct ✓',
+    wrongLbl: 'Wrong ✗',
+    skippedLbl: 'Skipped',
+    passMsg: (p, s) => `Congratulations! You scored ${p}% and passed the Food Safety Examination.`,
+    failMsg: (p, s) => `You scored ${p}%. A minimum of 60% is required to pass. Please try again.`,
+    reviewBtn: 'View Answer Review',
+    restartBtn: 'Retake Examination',
+    reviewTitle: '📋 Answer Review',
+    backBtn: '← Back to Result',
+    tagCorrect: '✓ Correct',
+    tagWrong: '✗ Wrong',
+    tagSkipped: 'Skipped',
+    yourAns: 'Your answer: ',
+    correctAns: 'Correct answer: ',
+    noAns: 'No answer',
+    qLabel: 'Q.',
+  },
+  hi: {
+    hdrTitle: 'खाद्य सुरक्षा परीक्षा पोर्टल',
+    hdrSub: 'Food Safety & Hygiene Examination',
+    langSwitch: '🇬🇧 Switch to English',
+    welcome: 'परीक्षा में आपका स्वागत है 🎓',
+    statQ: 'कुल प्रश्न',
+    statT: 'मिनट समय',
+    statP: 'पास अंक',
+    rules: [
+      'MCQ प्रश्नों में केवल एक सही विकल्प पर गोला लगाएं।',
+      'बहु-विकल्प प्रश्नों में सभी सही उत्तरों पर गोला लगाएं।',
+      'सही/गलत प्रश्नों में उचित विकल्प चुनें।',
+      '60% या उससे अधिक अंक पर उत्तीर्ण माना जाएगा।',
+    ],
+    namePH: 'अपना नाम दर्ज करें',
+    startBtn: 'परीक्षा शुरू करें →',
+    badgeSingle: 'एकल विकल्प',
+    badgeMulti: 'बहु-विकल्प',
+    badgeTF: 'सही / गलत',
+    skipBtn: 'छोड़ें ⟶',
+    nextBtn: 'अगला प्रश्न →',
+    submitBtn: 'जमा करें →',
+    feedCorrect: '✅ सही! बहुत अच्छा।',
+    feedWrong: '❌ गलत। सही उत्तर: ',
+    scoreLbl: 'अंक प्राप्त',
+    passTitle: '🎉 उत्तीर्ण!',
+    failTitle: '❌ अनुत्तीर्ण',
+    resultOf: ' का परिणाम',
+    correctLbl: 'सही ✓',
+    wrongLbl: 'गलत ✗',
+    skippedLbl: 'छोड़े',
+    passMsg: (p) => `बधाई हो! आपने ${p}% अंक प्राप्त किए। आप खाद्य सुरक्षा परीक्षा में उत्तीर्ण हुए हैं।`,
+    failMsg: (p) => `आपने ${p}% अंक प्राप्त किए। उत्तीर्ण होने के लिए 60% आवश्यक है। पुनः प्रयास करें।`,
+    reviewBtn: 'उत्तर समीक्षा देखें',
+    restartBtn: 'फिर से परीक्षा दें',
+    reviewTitle: '📋 उत्तर समीक्षा',
+    backBtn: '← परिणाम पर वापस',
+    tagCorrect: '✓ सही',
+    tagWrong: '✗ गलत',
+    tagSkipped: 'छोड़ा गया',
+    yourAns: 'आपका उत्तर: ',
+    correctAns: 'सही उत्तर: ',
+    noAns: 'कोई उत्तर नहीं',
+    qLabel: 'प्र.',
+  }
+};
+
+/* ══════════════════════════════════════════════
+   QUESTION DATA  (hi + en per question)
+════════════════════════════════════════════════ */
+const QUESTIONS = [
+  { id:1, type:'single',
+    hi:{ q:'बैक्टीरिया कितने मिनट में दोगुना हो जाते हैं?', opts:['5–10 मिनट','10–20 मिनट','30–40 मिनट','1 घंटा'] },
+    en:{ q:'In how many minutes do bacteria double?', opts:['5–10 minutes','10–20 minutes','30–40 minutes','1 hour'] },
+    correct:[1] },
+
+  { id:2, type:'single',
+    hi:{ q:'सूखी खाद्य सामग्री को संग्रहित करने का अधिकतम तापमान क्या होना चाहिए?', opts:['10°C','15°C','25°C','35°C'] },
+    en:{ q:'What should be the maximum storage temperature for dry food items?', opts:['10°C','15°C','25°C','35°C'] },
+    correct:[2] },
+
+  { id:3, type:'single',
+    hi:{ q:'यदि कार्यस्थल पर कीट दिखाई दें तो सबसे पहले किसे सूचित करना चाहिए?', opts:['ग्राहक को','पर्यवेक्षक को','सरकार को','किसी को नहीं'] },
+    en:{ q:'If pests are seen at the workplace, who should be informed first?', opts:['The customer','The supervisor','The government','Nobody'] },
+    correct:[1] },
+
+  { id:4, type:'single',
+    hi:{ q:'किसलने या ठोकर लगने से क्या नुकसान हो सकता है?', opts:['बुखार','हड्डियाँ टूट सकती हैं','त्वचा जलना','बाल झड़ना'] },
+    en:{ q:'What injury can result from slipping or tripping?', opts:['Fever','Broken bones','Skin burns','Hair loss'] },
+    correct:[1] },
+
+  { id:5, type:'single',
+    hi:{ q:'भोजन को किस तापमान पर रखना चाहिए ताकि बैक्टीरिया मर जाएं?', opts:['45°C','60°C','75°C','90°C'] },
+    en:{ q:'At what temperature should food be kept to kill bacteria?', opts:['45°C','60°C','75°C','90°C'] },
+    correct:[2] },
+
+  { id:6, type:'single',
+    hi:{ q:'कार्यस्थल पर पहनने वाले कपड़े कैसे होने चाहिए?', opts:['काले रंग के','साफ और धोने योग्य सामग्री से बने','किसी भी प्रकार के','केवल सफेद'] },
+    en:{ q:'What should workplace clothing be like?', opts:['Dark coloured','Clean and made from washable material','Any type','White only'] },
+    correct:[1] },
+
+  { id:7, type:'single',
+    hi:{ q:'खाद्य प्रतिष्ठान में कर्मचारियों के पास क्या होना चाहिए?', opts:['पहचान पत्र','स्वास्थ्य प्रमाणपत्र','बैंक खाता','यात्रा दस्तावेज'] },
+    en:{ q:'What must employees at a food establishment possess?', opts:['ID card','Health certificate','Bank account','Travel documents'] },
+    correct:[1] },
+
+  { id:8, type:'single',
+    hi:{ q:'खतरनाक तापमान सीमा क्या है?', opts:['0–5°C','5–65°C','65–75°C','75–100°C'] },
+    en:{ q:'What is the danger zone temperature range?', opts:['0–5°C','5–65°C','65–75°C','75–100°C'] },
+    correct:[1] },
+
+  { id:9, type:'tf',
+    hi:{ q:'क्या सुरक्षात्मक कार्यकपड़े पहनकर शौचालय में प्रवेश करना उचित है?', opts:['हाँ','नहीं'] },
+    en:{ q:'Is it acceptable to enter the toilet wearing protective work clothing?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:10, type:'tf',
+    hi:{ q:'क्या स्वस्थ व्यक्ति भी खाद्यजनित बैक्टीरिया को अपने शरीर में ले जा सकते हैं?', opts:['हाँ','नहीं'] },
+    en:{ q:'Can healthy people carry food-borne bacteria in their bodies?', opts:['Yes','No'] },
+    correct:[0] },
+
+  { id:11, type:'tf',
+    hi:{ q:'क्या गंदे दस्ताने साफ हाथों की तुलना में अधिक संदूषण ला सकते हैं?', opts:['हाँ','नहीं'] },
+    en:{ q:'Can dirty gloves cause more contamination than clean hands?', opts:['Yes','No'] },
+    correct:[0] },
+
+  { id:12, type:'tf',
+    hi:{ q:'क्या मधुमेह और रक्तचाप की दवाएं प्राथमिक उपचार बॉक्स में रखनी चाहिए?', opts:['हाँ','नहीं'] },
+    en:{ q:'Should diabetes and blood pressure medications be kept in the first aid box?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:13, type:'tf',
+    hi:{ q:'क्या शौचालय से आने के बाद हाथ धोने चाहिए?', opts:['हाँ','नहीं'] },
+    en:{ q:'Should hands be washed after using the toilet?', opts:['Yes','No'] },
+    correct:[0] },
+
+  { id:14, type:'single',
+    hi:{ q:'सब्जियाँ काटने के लिए किस रंग की कटिंग बोर्ड का उपयोग किया जाता है?', opts:['लाल','हरा','पीला','नीला'] },
+    en:{ q:'What colour cutting board is used for cutting vegetables?', opts:['Red','Green','Yellow','Blue'] },
+    correct:[1] },
+
+  { id:15, type:'tf',
+    hi:{ q:'क्या सुरक्षित और स्वास्थ्यवर्धक भोजन स्वास्थ्य के लिए हानिकारक होता है?', opts:['हाँ','नहीं'] },
+    en:{ q:'Is safe and healthy food harmful to health?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:16, type:'single',
+    hi:{ q:'बैक्टीरिया संक्रमण का सबसे सामान्य स्रोत क्या है?', opts:['पका भोजन','कच्चा भोजन','डिब्बाबंद भोजन','सूखा भोजन'] },
+    en:{ q:'What is the most common source of bacterial infection?', opts:['Cooked food','Raw food','Canned food','Dry food'] },
+    correct:[1] },
+
+  { id:17, type:'tf',
+    hi:{ q:'क्या कुछ बैक्टीरिया शरीर के लिए लाभकारी होते हैं?', opts:['हाँ','नहीं'] },
+    en:{ q:'Are some bacteria beneficial to the body?', opts:['Yes','No'] },
+    correct:[0] },
+
+  { id:18, type:'single',
+    hi:{ q:'बैक्टीरिया के प्रभाव प्रकट होने में कितना समय लगता है?', opts:['30 मिनट से 1 घंटे','1 से 36 घंटे','2 से 3 दिन','1 सप्ताह'] },
+    en:{ q:'How long does it take for the effects of bacteria to appear?', opts:['30 min – 1 hour','1 to 36 hours','2 to 3 days','1 week'] },
+    correct:[1] },
+
+  { id:19, type:'single',
+    hi:{ q:'कार्यस्थल पर किस प्रकार के कपड़े पहनने चाहिए?', opts:['महंगे और ब्रांडेड','पहनने में आसान और साफ','कोई भी कपड़े','केवल वर्दी'] },
+    en:{ q:'What type of clothing should be worn at the workplace?', opts:['Expensive and branded','Easy to wear and clean','Any clothing','Uniform only'] },
+    correct:[1] },
+
+  { id:20, type:'single',
+    hi:{ q:'तैयार खाने से पहले क्या जांचना चाहिए?', opts:['मूल्य','समाप्ति तिथि','रंग','वजन'] },
+    en:{ q:'What should be checked before using ready-made food?', opts:['Price','Expiry date','Colour','Weight'] },
+    correct:[1] },
+
+  { id:21, type:'single',
+    hi:{ q:'बैक्टीरिया के बढ़ने के लिए सबसे उपयुक्त तापमान क्या है?', opts:['0–5°C','5–65°C','65–75°C','75–100°C'] },
+    en:{ q:'What is the most suitable temperature range for bacterial growth?', opts:['0–5°C','5–65°C','65–75°C','75–100°C'] },
+    correct:[1] },
+
+  { id:22, type:'tf',
+    hi:{ q:'क्या सैनिटाइज़र बैक्टीरिया और रसायनों को साफ करने के लिए उपयोग किए जाते हैं?', opts:['हाँ','नहीं'] },
+    en:{ q:'Are sanitizers used to clean bacteria and chemicals?', opts:['Yes','No'] },
+    correct:[0] },
+
+  { id:23, type:'tf',
+    hi:{ q:'क्या बिना लेबल वाली बोतलों में रसायन रखना ठीक है?', opts:['हाँ','नहीं'] },
+    en:{ q:'Is it acceptable to store chemicals in unlabelled bottles?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:24, type:'single',
+    hi:{ q:'जमी हुई खाद्य सामग्री के लिए डीप फ्रीजर का सामान्य तापमान क्या होना चाहिए?', opts:['0 से -5°C','-10 से -15°C','-18 से -20°C','-25 से -30°C'] },
+    en:{ q:'What should be the normal temperature of a deep freezer for frozen food?', opts:['0 to -5°C','-10 to -15°C','-18 to -20°C','-25 to -30°C'] },
+    correct:[2] },
+
+  { id:25, type:'single',
+    hi:{ q:'रसोई में किस प्रकार का कूड़ादान उपयोग करना चाहिए?', opts:['खुला','ढक्कन और पैडल वाला','कोई भी प्रकार','छोटा'] },
+    en:{ q:'What type of bin should be used in the kitchen?', opts:['Open','With lid and pedal','Any type','Small'] },
+    correct:[1] },
+
+  { id:26, type:'single',
+    hi:{ q:'कौन से जानवर सबसे अधिक बैक्टीरिया फैलाते हैं?', opts:['कुत्ते और बिल्लियाँ','मक्खियाँ और तिलचट्टे','चूहे और गिलहरी','पक्षी'] },
+    en:{ q:'Which animals spread the most bacteria?', opts:['Dogs and cats','Flies and cockroaches','Rats and squirrels','Birds'] },
+    correct:[1] },
+
+  { id:27, type:'single',
+    hi:{ q:'हाथ धोने में सामान्यतः कितना समय लगना चाहिए?', opts:['5 सेकंड','10 सेकंड','20 सेकंड','60 सेकंड'] },
+    en:{ q:'How long should handwashing normally take?', opts:['5 seconds','10 seconds','20 seconds','60 seconds'] },
+    correct:[2] },
+
+  { id:28, type:'single',
+    hi:{ q:'बैक्टीरिया के विकास की एक मुख्य शर्त क्या है?', opts:['गर्म तापमान','लकड़ी','पोषण तत्वों की उपलब्धता','प्रकाश'] },
+    en:{ q:'What is a key condition for bacterial growth?', opts:['Warm temperature','Wood','Availability of nutrients','Light'] },
+    correct:[2] },
+
+  { id:29, type:'single',
+    hi:{ q:'कार्यकपड़े कैसे होने चाहिए?', opts:['केवल साफ','केवल धोने योग्य','साफ और धोने योग्य दोनों','कोई भी'] },
+    en:{ q:'What should work clothing be?', opts:['Clean only','Washable only','Both clean and washable','Any type'] },
+    correct:[2] },
+
+  { id:30, type:'tf',
+    hi:{ q:'क्या बैक्टीरिया भोजन में विषाक्त पदार्थ उत्पन्न कर सकते हैं?', opts:['हाँ','नहीं'] },
+    en:{ q:'Can bacteria produce toxins in food?', opts:['Yes','No'] },
+    correct:[0] },
+
+  { id:31, type:'single',
+    hi:{ q:'खाद्य विषाक्तता का एक लक्षण क्या है?', opts:['दस्त','जलना','चोट','सिरदर्द'] },
+    en:{ q:'What is a symptom of food poisoning?', opts:['Diarrhoea','Burns','Injury','Headache'] },
+    correct:[0] },
+
+  { id:32, type:'tf',
+    hi:{ q:'क्या विभिन्न प्रकार के रसायनों को मिलाना चाहिए?', opts:['हाँ','नहीं'] },
+    en:{ q:'Should different types of chemicals be mixed together?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:33, type:'single',
+    hi:{ q:'खाद्य विषाक्तता का एक अन्य लक्षण क्या है?', opts:['उंगली कटना','उल्टी','सांस लेने में कठिनाई','हड्डी टूटना'] },
+    en:{ q:'What is another symptom of food poisoning?', opts:['Cut finger','Vomiting','Difficulty breathing','Broken bone'] },
+    correct:[1] },
+
+  { id:34, type:'single',
+    hi:{ q:'एक खाद्य हैंडलर का उद्देश्य क्या है?', opts:['ग्राहकों को किसलने से रोकना','उपभोक्ताओं को खाद्यजनित बीमारियों से बचाना','खरीदारों को चोट से बचाना','बिक्री बढ़ाना'] },
+    en:{ q:'What is the purpose of a food handler?', opts:['To prevent customers from slipping','To protect consumers from food-borne illnesses','To protect buyers from injury','To increase sales'] },
+    correct:[1] },
+
+  { id:35, type:'single',
+    hi:{ q:'भोजन में रासायनिक संदूषण का कारण क्या हो सकता है?', opts:['डिटर्जेंट','इमारत या बरामदा','फफूंदी','धूल'] },
+    en:{ q:'What can cause chemical contamination in food?', opts:['Detergent','Building or veranda','Mould','Dust'] },
+    correct:[0] },
+
+  { id:36, type:'single',
+    hi:{ q:'इनडोर कूड़ेदानों की आवश्यकताएँ क्या हैं?', opts:['केवल पैडल से संचालित','केवल ढक्कन होना','पैडल और ढक्कन दोनों','कोई भी प्रकार'] },
+    en:{ q:'What are the requirements for indoor bins?', opts:['Pedal-operated only','Lid only','Both pedal and lid','Any type'] },
+    correct:[2] },
+
+  { id:37, type:'single',
+    hi:{ q:'रोगजनक बैक्टीरिया का सामान्य स्रोत क्या है?', opts:['कच्चा भोजन','कांच','खनिज नमक','पानी'] },
+    en:{ q:'What is a common source of pathogenic bacteria?', opts:['Raw food','Glass','Mineral salt','Water'] },
+    correct:[0] },
+
+  { id:38, type:'single',
+    hi:{ q:'डिस्प्ले क्षेत्रों में सुरक्षात्मक अवरोधों की प्रभावशीलता सुनिश्चित करने का सही तरीका क्या है?', opts:['उन्हें झुकाकर रखें','वेंटिलेशन के लिए खुले छोड़ें','सुनिश्चित करें कि वे भोजन को पूरी तरह ढकें','दिन के अंत में साफ करें'] },
+    en:{ q:'What is the correct way to ensure the effectiveness of protective barriers in display areas?', opts:['Tilt them','Leave open for ventilation','Ensure they fully cover the food','Clean them at end of day'] },
+    correct:[2] },
+
+  { id:39, type:'multi',
+    hi:{ q:'रसोई में सब्जियों को धोने और कीटाणुरहित करने की सही प्रक्रियाएँ क्या हैं? (सभी सही उत्तर चुनें)', opts:['कीटाणुनाशक की मात्रा मापने के लिए सटीक उपकरणों का उपयोग करें','निर्देशों में दिए गए समय तक सब्जियों को भिगोएँ','ठंडे बहते पानी से अच्छी तरह धोएँ','अनुशंसित समय से अधिक देर तक भिगोएँ','धोने वाले उपकरणों और ब्रश को भी साफ और कीटाणुरहित करें'] },
+    en:{ q:'What are the correct procedures for washing and sanitizing vegetables in the kitchen? (Select ALL correct answers)', opts:['Use accurate measuring tools for sanitizer','Soak vegetables for the time stated in the instructions','Rinse thoroughly under cold running water','Soak for longer than the recommended time','Also clean and sanitize washing equipment and brushes'] },
+    correct:[0,1,2,4] },
+
+  { id:40, type:'single',
+    hi:{ q:'"उपयोग की अंतिम तिथि" किस प्रकार के भोजन पर लागू होती है?', opts:['डिब्बाबंद भोजन','सूखे और जमे हुए उत्पाद','अत्यधिक नाशवान, उच्च जोखिम वाले खाद्य पदार्थ','सभी प्रकार के भोजन'] },
+    en:{ q:'The "use by date" applies to which type of food?', opts:['Canned food','Dry and frozen products','Highly perishable, high-risk foods','All types of food'] },
+    correct:[2] },
+
+  { id:41, type:'multi',
+    hi:{ q:'भोजन को संभालने के सुरक्षित तापमान क्या हैं? (सभी सही उत्तर चुनें)', opts:['जमे हुए भोजन को –18°C से नीचे रखें','गर्म भोजन को 50°C पर प्रदर्शित करें','रेफ्रिजरेटेड भोजन को 4°C या उससे कम पर रखें','जमे हुए भोजन को –10°C पर रखें','सूखे भोजन को 25°C से ऊपर न रखें'] },
+    en:{ q:'What are the safe temperatures for handling food? (Select ALL correct answers)', opts:['Keep frozen food below –18°C','Display hot food at 50°C','Keep refrigerated food at 4°C or below','Keep frozen food at –10°C','Do not store dry food above 25°C'] },
+    correct:[0,2,4] },
+
+  { id:42, type:'single',
+    hi:{ q:'एक बुनियादी प्राथमिक उपचार किट में क्या होना चाहिए?', opts:['विशेष सर्जिकल उपकरण','स्टरलाइज्ड चिपकने वाली पट्टियाँ','विभिन्न दवाएं और दर्दनिवारक','विशेष कीटाणुनाशक'] },
+    en:{ q:'What should a basic first aid kit contain?', opts:['Specialist surgical instruments','Sterile adhesive dressings','Various medicines and painkillers','Specialist disinfectants'] },
+    correct:[1] },
+
+  { id:43, type:'single',
+    hi:{ q:'क्या भोजन के दूषित होने पर केवल उसे फेंक देना पर्याप्त है?', opts:['हाँ, केवल फेंकना काफी है','नहीं, कारण की जांच और सुधारात्मक कार्यवाही आवश्यक है','शायद','कभी-कभी'] },
+    en:{ q:'Is it sufficient to just discard food when it is contaminated?', opts:['Yes, discarding is enough','No, investigating the cause and corrective action is required','Maybe','Sometimes'] },
+    correct:[1] },
+
+  { id:44, type:'single',
+    hi:{ q:'कार्यस्थल पर व्यक्तिगत स्वच्छता का कर्तव्य क्या है?', opts:['केवल विशेष अवसरों पर','नियमित रूप से बनाए रखना','केवल निरीक्षण के दौरान','व्यस्त होने पर अनदेखा करना'] },
+    en:{ q:'What is the duty regarding personal hygiene at the workplace?', opts:['Only on special occasions','Maintain it regularly','Only during inspections','Ignore it when busy'] },
+    correct:[1] },
+
+  { id:45, type:'single',
+    hi:{ q:'गर्मी प्रतिरोधी दस्तानों का मुख्य उद्देश्य क्या है?', opts:['कट से बचाना','रसायनों से बचाना','जलने और गर्मी से बचाना','ठंड से बचाना'] },
+    en:{ q:'What is the main purpose of heat-resistant gloves?', opts:['Protection from cuts','Protection from chemicals','Protection from burns and heat','Protection from cold'] },
+    correct:[2] },
+
+  { id:46, type:'multi',
+    hi:{ q:'कौन-सी प्रथाएं गलत हैं और खाद्य विषाक्तता का कारण बन सकती हैं? (सभी गलत प्रथाएं चुनें)', opts:['उंगली से भोजन चखना','हाथ धोना','कच्चे मांस को फ्रिज में बिना ढके छोड़ना','थर्मामीटर से जांचना','फल और सब्जियाँ धोना'] },
+    en:{ q:'Which practices are incorrect and can cause food poisoning? (Select ALL incorrect practices)', opts:['Tasting food with a finger','Washing hands','Leaving raw meat uncovered in the fridge','Checking with a thermometer','Washing fruit and vegetables'] },
+    correct:[0,2] },
+
+  { id:47, type:'single',
+    hi:{ q:'खाद्य प्रतिष्ठानों के सामान्य आवश्यकताओं का मुख्य उद्देश्य क्या है?', opts:['उपस्थिति में सुधार','उत्पादन बढ़ाना','खाद्य सुरक्षा सुनिश्चित करना','लागत कम करना'] },
+    en:{ q:'What is the main purpose of general requirements for food establishments?', opts:['Improve appearance','Increase production','Ensure food safety','Reduce costs'] },
+    correct:[2] },
+
+  { id:48, type:'single',
+    hi:{ q:'मांस के शोरबे को 55°C पर रखने का जोखिम क्या है?', opts:['स्वाद की हानि','Clostridium perfringens का तीव्र विकास','Botulinum का विकास','रंग में परिवर्तन'] },
+    en:{ q:'What is the risk of keeping meat broth at 55°C?', opts:['Loss of flavour','Rapid growth of Clostridium perfringens','Growth of Botulinum','Colour change'] },
+    correct:[1] },
+
+  { id:49, type:'multi',
+    hi:{ q:'खाद्य विषाक्तता और खाद्यजनित बीमारी में क्या अंतर है? (सही उत्तर चुनें)', opts:['कोई जटिलता नहीं','वे एक दिन में ठीक हो जाते हैं','खाद्य विषाक्तता के लक्षण कुछ घंटों में प्रकट होते हैं','खाद्यजनित बीमारी के लक्षण दिनों/हफ्तों बाद प्रकट हो सकते हैं'] },
+    en:{ q:'What is the difference between food poisoning and food-borne illness? (Select correct answers)', opts:['No complications','They recover in one day','Symptoms of food poisoning appear within a few hours','Symptoms of food-borne illness can appear days/weeks later'] },
+    correct:[2,3] },
+
+  { id:50, type:'single',
+    hi:{ q:'ब्रेक पर जाते समय सही प्रक्रिया क्या है?', opts:['कपड़े ढकें','कपड़े साफ करें','एप्रन से ढकें','कार्यकपड़े पूरी तरह से उतारें'] },
+    en:{ q:'What is the correct procedure when going on a break?', opts:['Cover clothing','Clean clothing','Cover with apron','Fully remove work clothing'] },
+    correct:[3] },
+
+  { id:51, type:'multi',
+    hi:{ q:'यदि किसी कर्मचारी में संक्रामक बीमारी के लक्षण दिखाई दें तो क्या करना चाहिए? (सभी सही उत्तर चुनें)', opts:['अनदेखा करें','तुरंत पर्यवेक्षक को सूचित करें','स्वयं दवा दें','कर्मचारी को ठीक होने तक रोकें','छोटा ब्रेक दें'] },
+    en:{ q:'What should be done if an employee shows symptoms of an infectious illness? (Select ALL correct answers)', opts:['Ignore it','Immediately inform the supervisor','Self-medicate','Stop the employee until they recover','Give a short break'] },
+    correct:[1,3] },
+
+  { id:52, type:'multi',
+    hi:{ q:'किन वस्तुओं को हर उपयोग के बाद साफ और कीटाणुरहित करना चाहिए? (सभी सही उत्तर चुनें)', opts:['कटिंग बोर्ड','चम्मच और बर्तन','कर्श','खाद्य तैयारी की मेज','दरवाजे के हैंडल'] },
+    en:{ q:'Which items should be cleaned and sanitized after every use? (Select ALL correct answers)', opts:['Cutting boards','Spoons and utensils','Carpet','Food preparation tables','Door handles'] },
+    correct:[0,1,3,4] },
+
+  { id:53, type:'multi',
+    hi:{ q:'रासायनिक संदूषण से बचने के लिए बर्तनों का सही उपयोग क्या है? (सभी सही उत्तर चुनें)', opts:['प्रतिक्रियाशील बर्तन का उपयोग न करें','खरोंच वाले बर्तन का उपयोग करें','विशेष कंटेनर का उपयोग करें','खुले धातु के डिब्बे को फ्रिज में न रखें','उपकरणों की मरम्मत स्वयं करें'] },
+    en:{ q:'What is the correct use of containers to avoid chemical contamination? (Select ALL correct answers)', opts:['Do not use reactive containers','Use scratched containers','Use specialist containers','Do not store open metal cans in the fridge','Repair equipment yourself'] },
+    correct:[0,2,3] },
+
+  { id:54, type:'multi',
+    hi:{ q:'खाद्य श्रृंखला के किस चरण में संदूषण हो सकता है? (सभी सही उत्तर चुनें)', opts:['कटाई/कृषि','प्रसंस्करण','ई-मार्केटिंग','विज्ञापन','भंडारण और वितरण'] },
+    en:{ q:'At which stages of the food chain can contamination occur? (Select ALL correct answers)', opts:['Harvesting/Farming','Processing','E-marketing','Advertising','Storage and distribution'] },
+    correct:[0,1,4] },
+
+  { id:55, type:'tf',
+    hi:{ q:'बिजली जाने पर क्या फ्रिज को बार-बार खोलना चाहिए?', opts:['हाँ','नहीं'] },
+    en:{ q:'Should the fridge be opened repeatedly during a power cut?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:56, type:'tf',
+    hi:{ q:'क्या भोजन में रासायनिक संदूषण केवल जानबूझकर मिलाने से होता है?', opts:['हाँ','नहीं'] },
+    en:{ q:'Does chemical contamination of food only occur through deliberate addition?', opts:['Yes','No'] },
+    correct:[1] },
+
+  { id:57, type:'single',
+    hi:{ q:'खाद्य असहिष्णुता और एलर्जी में क्या अंतर है?', opts:['दोनों एक ही हैं','असहिष्णुता एंजाइम की कमी के कारण होती है (जैसे लैक्टेज की कमी)','एलर्जी एंजाइम की कमी से होती है','असहिष्णुता प्रतिरक्षा प्रतिक्रिया है'] },
+    en:{ q:'What is the difference between food intolerance and allergy?', opts:['They are the same','Intolerance is caused by enzyme deficiency (e.g. lactase deficiency)','Allergy is caused by enzyme deficiency','Intolerance is an immune response'] },
+    correct:[1] },
+
+  { id:58, type:'multi',
+    hi:{ q:'यदि आप देखें कि आपका सहकर्मी सुरक्षात्मक दस्ताने नहीं पहन रहा है, तो सबसे उपयुक्त कार्य क्या होगा? (सभी सही उत्तर चुनें)', opts:['परेशानी से बचने के लिए अनदेखा करें','उन्हें सुरक्षा नियमों की याद दिलाएँ','तुरंत पर्यवेक्षक को सूचित करें','तुरंत औपचारिक शिकायत दर्ज करें','बहस करें और डाँटें'] },
+    en:{ q:'If you see a colleague not wearing protective gloves, what is the most appropriate action? (Select ALL correct answers)', opts:['Ignore it to avoid trouble','Remind them of safety rules','Immediately inform the supervisor','File a formal complaint immediately','Argue and reprimand them'] },
+    correct:[1,2] },
+
+  { id:59, type:'single',
+    hi:{ q:'खाद्य प्रतिष्ठानों में बीमारियों के प्रसार को सीमित करने के लिए एकीकृत दृष्टिकोण क्या है?', opts:['केवल नियमित सफाई','केवल व्यक्तिगत स्वच्छता और साफ उपकरण','स्वास्थ्य शिक्षा, स्वास्थ्य निगरानी और व्यक्तिगत जिम्मेदारी','केवल बुनियादी सुरक्षा दिशानिर्देशों का पालन'] },
+    en:{ q:'What is the integrated approach to limiting the spread of illness in food establishments?', opts:['Regular cleaning only','Personal hygiene and clean equipment only','Health education, health monitoring and personal responsibility','Following basic safety guidelines only'] },
+    correct:[2] },
+
+  { id:60, type:'single',
+    hi:{ q:'आत्म-स्वास्थ्य निगरानी के व्यावहारिक चरणों का सही प्राथमिकता क्रम क्या है?', opts:['A→B→C→D','C→A→B→D','B→C→A→D (कर्मचारी प्रमाणपत्र → सफाई → उपकरण → रिपोर्ट)','D→C→B→A'] },
+    en:{ q:'What is the correct priority order for practical steps in self-health monitoring?', opts:['A→B→C→D','C→A→B→D','B→C→A→D (Employee certs → Cleanliness → Equipment → Report)','D→C→B→A'] },
+    correct:[2] },
+
+  { id:61, type:'multi',
+    hi:{ q:'किन परिस्थितियों में व्यक्तिगत स्वच्छता पर विशेष ध्यान देना चाहिए? (सभी सही उत्तर चुनें)', opts:['जब सलाद या सैंडविच तैयार किए जा रहे हों जिन्हें पकाया नहीं जाएगा','भोजन तैयार करते समय चेहरे या बालों को छूने के बाद','जब डिब्बाबंद सामान प्राप्त किया जा रहा हो','कच्चे मांस को छूने के बाद सब्जियाँ तैयार करते समय','कंप्यूटर पर ऑर्डर दर्ज करते समय'] },
+    en:{ q:'In which situations should special attention be paid to personal hygiene? (Select ALL correct answers)', opts:['When preparing salads or sandwiches that will not be cooked','After touching face or hair while preparing food','When receiving canned goods','When preparing vegetables after touching raw meat','When entering orders on a computer'] },
+    correct:[0,1,3] },
+
+  { id:62, type:'single',
+    hi:{ q:'बड़े पैमाने पर खाद्य उत्पादन में सुरक्षा सुनिश्चित करने की सबसे महत्वपूर्ण प्रक्रिया क्या है?', opts:['आधुनिक उपकरणों का उपयोग','उत्पादन के हर चरण की सावधानीपूर्वक निगरानी','उत्पादन क्षेत्र में कम कर्मचारी रखना','तैयार उत्पादों के भंडारण समय को कम करना'] },
+    en:{ q:'What is the most important process for ensuring safety in large-scale food production?', opts:['Using modern equipment','Carefully monitoring every stage of production','Keeping fewer staff in the production area','Reducing storage time for finished products'] },
+    correct:[1] },
+
+  { id:63, type:'tf',
+    hi:{ q:'यदि कर्मचारी को संदेह हो कि भोजन दूषित है, तो क्या उसे कार्यवाही करने से पहले पर्यवेक्षक के निर्देशों की प्रतीक्षा करनी चाहिए?', opts:['सही','गलत'] },
+    en:{ q:'If an employee suspects food is contaminated, should they wait for the supervisor\'s instructions before taking action?', opts:['True','False'] },
+    correct:[1] },
+
+  { id:64, type:'multi',
+    hi:{ q:'खाद्य तैयारी क्षेत्रों में विभिन्न खाद्य पदार्थों को कैसे संभालना चाहिए? (सभी सही उत्तर चुनें)', opts:['कच्चा मांस फ्रिज की निचली शेल्फ पर रखें','तैयार खाने को ढककर रखें','फल और सब्जियों को काटने से पहले अच्छी तरह धोएँ','कच्चे मांस को ऊपरी शेल्फ पर रखें','तैयार खाना खुला छोड़ दें'] },
+    en:{ q:'How should different foods be handled in food preparation areas? (Select ALL correct answers)', opts:['Store raw meat on the bottom shelf of the fridge','Keep prepared food covered','Wash fruit and vegetables thoroughly before cutting','Store raw meat on the top shelf','Leave prepared food uncovered'] },
+    correct:[0,1,2] },
+
+  { id:65, type:'single',
+    hi:{ q:'फफूंदी अन्य सूक्ष्मजीव संदूषण से कैसे अलग है?', opts:['यह बिना नमी के शुष्क वातावरण में जीवित रह सकती है','यह जमी हुई तापमान सहन कर सकती है','यह भोजन की सतह पर सीधे बढ़ सकती है और प्रजनन कर सकती है','यह विषाक्त पदार्थ उत्पन्न किए बिना प्रजनन करती है'] },
+    en:{ q:'How does mould differ from other microbial contamination?', opts:['It can survive in dry conditions without moisture','It can withstand frozen temperatures','It can grow and reproduce directly on the surface of food','It reproduces without producing toxins'] },
+    correct:[2] },
+
+  { id:66, type:'tf',
+    hi:{ q:'पके हुए चावल को गर्म रखने के तापमान पर रखना, पके हुए मांस की तुलना में कम खतरनाक है।', opts:['सही','गलत'] },
+    en:{ q:'Keeping cooked rice at hot-holding temperature is less dangerous than cooked meat.', opts:['True','False'] },
+    correct:[1] },
+
+  { id:67, type:'single',
+    hi:{ q:'किस प्रकार के भोजन में समय और तापमान की निगरानी सबसे अधिक आवश्यक होती है?', opts:['डिब्बाबंद भोजन','सूखा भोजन','उच्च जोखिम वाले खाद्य पदार्थ (मांस/पोल्ट्री)','फल और सब्जियाँ'] },
+    en:{ q:'For which type of food is time and temperature monitoring most important?', opts:['Canned food','Dry food','High-risk foods (meat/poultry)','Fruit and vegetables'] },
+    correct:[2] },
+
+  { id:68, type:'tf',
+    hi:{ q:'वीडियो हैज़ार्डस्पॉट: वीडियो देखने के बाद — क्या व्यवहार सही था?', opts:['सही (कोई गलती नहीं)','गलत (गलती है)'] },
+    en:{ q:'Video Hazard Spot: After watching the video — was the behaviour correct?', opts:['Correct (no mistakes)','Incorrect (there is a mistake)'] },
+    correct:[1] },
+
+  { id:69, type:'multi',
+    hi:{ q:'निम्नलिखित में से कौन-सी स्थितियाँ रासायनिक और भौतिक संदूषण दोनों को दर्शाती हैं? (सभी सही उत्तर चुनें)', opts:['अम्लीय खाद्य पदार्थों के लिए खरोंच वाले कंटेनर का उपयोग','भोजन तैयार करने के लिए लकड़ी के बर्तनों का उपयोग','भोजन तैयार करने वाले क्षेत्रों के ऊपर रसायनों को रखना','भोजन क्षेत्र में कांच के टुकड़ों का उपयोग','प्लास्टिक कंटेनरों पर लेबल होना'] },
+    en:{ q:'Which of the following situations represent both chemical and physical contamination? (Select ALL correct answers)', opts:['Using scratched containers for acidic foods','Using wooden utensils to prepare food','Storing chemicals above food preparation areas','Using glass pieces in a food area','Labelling plastic containers'] },
+    correct:[0,1,2,3] },
+
+  { id:70, type:'single',
+    hi:{ q:'कौन-सी स्थिति रासायनिक और भौतिक संदूषण को जोड़ती है?', opts:['भंडारण क्षेत्र में टूटे हुए प्लास्टिक कंटेनर','भोजन कंटेनरों को कसकर ढकना','खरोंच वाले धातु कंटेनर में अम्लीय भोजन रखना','भोजन को गलत तापमान पर रखना'] },
+    en:{ q:'Which situation combines both chemical and physical contamination?', opts:['Broken plastic containers in a storage area','Tightly covering food containers','Storing acidic food in a scratched metal container','Storing food at the wrong temperature'] },
+    correct:[2] },
+
+  { id:71, type:'tf',
+    hi:{ q:'रासायनिक संदूषण, चाहे थोड़ी मात्रा में हो, यदि लंबे समय तक सेवन किया जाए तो स्वास्थ्य समस्याएँ उत्पन्न कर सकता है।', opts:['सही','गलत'] },
+    en:{ q:'Chemical contamination, even in small amounts, can cause health problems if consumed over a long period.', opts:['True','False'] },
+    correct:[0] },
+
+  { id:72, type:'single',
+    hi:{ q:'यदि भोजन से खराब गंध आ रही हो और रंग बदल गया हो तो क्या करना चाहिए?', opts:['खराब भाग को हटा दें और बाकी का उपयोग करें','एयर फ्रेशनर से गंध छिपाएँ','तुरंत पर्यवेक्षक को सूचित करें और भोजन का उपयोग बंद करें','शिफ्ट के अंत तक प्रतीक्षा करें'] },
+    en:{ q:'What should be done if food smells bad and has changed colour?', opts:['Remove the bad part and use the rest','Mask the smell with air freshener','Immediately inform the supervisor and stop using the food','Wait until the end of the shift'] },
+    correct:[2] },
+
+  { id:73, type:'tf',
+    hi:{ q:'भोजन खराब होना कम तापमान पर भी हो सकता है, विशेष रूप से फ्रीजर बर्न से।', opts:['सही','गलत'] },
+    en:{ q:'Food spoilage can occur at low temperatures, particularly from freezer burn.', opts:['True','False'] },
+    correct:[0] },
+
+  { id:74, type:'multi',
+    hi:{ q:'बैक्टीरिया के विकास को रोकने की सही प्रक्रियाएँ क्या हैं? (सभी सही उत्तर चुनें)', opts:['गर्म भोजन को 2 घंटे के भीतर ठंडा करें','ठंडा भोजन 5°C या उससे कम पर रखें','गर्म भोजन को 63°C या उससे अधिक पर रखें','भोजन को कमरे के तापमान पर छोड़ दें','भोजन को बिना ढके रखें'] },
+    en:{ q:'What are the correct procedures to prevent bacterial growth? (Select ALL correct answers)', opts:['Cool hot food within 2 hours','Keep cold food at 5°C or below','Keep hot food at 63°C or above','Leave food at room temperature','Keep food uncovered'] },
+    correct:[0,1,2] },
+
+  { id:75, type:'single',
+    hi:{ q:'पके हुए मांस में Clostridium बैक्टीरिया को रोकने की सबसे आवश्यक प्रक्रिया क्या है?', opts:['मांस को 50°C पर रखें','मांस को 75°C या उससे अधिक पर पकाएँ','मांस को केवल ठंडा करें','मांस को नमक में रखें'] },
+    en:{ q:'What is the most essential procedure to prevent Clostridium bacteria in cooked meat?', opts:['Keep meat at 50°C','Cook meat to 75°C or above','Only chill the meat','Store meat in salt'] },
+    correct:[1] },
+];
+
+/* ══════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════ */
+let lang = 'en';
+let currentQ = 0;
+let score = 0;
+let answers = [];
+let timerInterval = null;
+let timeLeft = 3600;
+let studentName = '';
+
+/* ══════════════════════════════════════════════
+   LANGUAGE
+════════════════════════════════════════════════ */
+function selectLang(l) {
+  lang = l;
+  document.getElementById('lang-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  if (l === 'hi') document.body.classList.add('lang-hi');
+  else document.body.classList.remove('lang-hi');
+  applyLangUI();
+  showScreen('start-screen');
+}
+
+function switchLang() {
+  lang = lang === 'en' ? 'hi' : 'en';
+  if (lang === 'hi') document.body.classList.add('lang-hi');
+  else document.body.classList.remove('lang-hi');
+  applyLangUI();
+  // if mid-quiz, re-render current question
+  const activeScreen = document.querySelector('.screen.active');
+  if (activeScreen && activeScreen.id === 'quiz-screen') renderQuestion();
+  if (activeScreen && activeScreen.id === 'review-screen') renderReview();
+}
+
+function applyLangUI() {
+  const t = T[lang];
+  document.getElementById('hdr-title').textContent   = t.hdrTitle;
+  document.getElementById('hdr-sub').textContent     = t.hdrSub;
+  document.getElementById('lang-switch-btn').textContent = t.langSwitch;
+  document.getElementById('start-welcome').textContent = t.welcome;
+  document.getElementById('stat-q').textContent      = t.statQ;
+  document.getElementById('stat-t').textContent      = t.statT;
+  document.getElementById('stat-p').textContent      = t.statP;
+  document.getElementById('student-name').placeholder = t.namePH;
+  document.getElementById('btn-start').textContent   = t.startBtn;
+  document.getElementById('btn-skip').textContent    = t.skipBtn;
+  document.getElementById('score-lbl').textContent   = t.scoreLbl;
+  document.getElementById('r-correct-lbl').textContent = t.correctLbl;
+  document.getElementById('r-wrong-lbl').textContent   = t.wrongLbl;
+  document.getElementById('r-skipped-lbl').textContent = t.skippedLbl;
+  document.getElementById('btn-review').textContent  = t.reviewBtn;
+  document.getElementById('btn-restart').textContent = t.restartBtn;
+  document.getElementById('review-title').textContent = t.reviewTitle;
+  document.getElementById('btn-back').textContent    = t.backBtn;
+
+  // rules
+  const ul = document.getElementById('rules-list');
+  ul.innerHTML = '';
+  t.rules.forEach(r => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="dot">◆</span> ${r}`;
+    ul.appendChild(li);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   QUIZ LOGIC
+════════════════════════════════════════════════ */
+function startQuiz() {
+  const name = document.getElementById('student-name').value.trim();
+  if (!name) { alert(lang==='hi' ? 'कृपया अपना नाम दर्ज करें।' : 'Please enter your name.'); return; }
+  studentName = name;
+  currentQ = 0; score = 0;
+  answers = QUESTIONS.map(() => ({ selected:[], skipped:false, answered:false }));
+  showScreen('quiz-screen');
+  startTimer();
+  renderQuestion();
+}
+
+function startTimer() {
+  timeLeft = 3600;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+    if (timeLeft <= 0) { clearInterval(timerInterval); endQuiz(); }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m = Math.floor(timeLeft/60), s = timeLeft%60;
+  const el = document.getElementById('timer');
+  el.textContent = `⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = 'timer-box' + (timeLeft < 120 ? ' warning' : '');
+}
+
+function renderQuestion() {
+  const t = T[lang];
+  const q = QUESTIONS[currentQ];
+  const qd = q[lang];
+
+  document.getElementById('q-counter-display').innerHTML =
+    `${lang==='hi'?'प्रश्न':'Question'} <span>${currentQ+1}</span> / <span>${QUESTIONS.length}</span>`;
+  document.getElementById('progress-fill').style.width = (currentQ/QUESTIONS.length*100)+'%';
+
+  const badge = document.getElementById('q-badge');
+  if (q.type==='single') { badge.textContent=t.badgeSingle; badge.className='q-type-badge badge-single'; }
+  else if (q.type==='multi') { badge.textContent=t.badgeMulti; badge.className='q-type-badge badge-multi'; }
+  else { badge.textContent=t.badgeTF; badge.className='q-type-badge badge-tf'; }
+
+  document.getElementById('q-text').textContent = `${t.qLabel} ${q.id}:  ${qd.q}`;
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  const labels = ['A','B','C','D','E'];
+  qd.opts.forEach((opt, i) => {
+    const li = document.createElement('li');
+    li.className = 'option-item';
+    li.dataset.idx = i;
+    if (q.type === 'multi') {
+      li.innerHTML = `<span class="opt-checkbox"></span><span class="opt-text">${opt}</span>`;
+    } else {
+      li.innerHTML = `<span class="opt-circle">${labels[i]}</span><span class="opt-text">${opt}</span>`;
+    }
+    li.addEventListener('click', () => selectOption(i));
+    list.appendChild(li);
+  });
+
+  document.getElementById('feedback-box').className = 'feedback-box';
+  document.getElementById('feedback-box').textContent = '';
+  const btnNext = document.getElementById('btn-next');
+  btnNext.textContent = q.type==='multi' ? t.submitBtn : t.nextBtn;
+  btnNext.disabled = true;
+  document.getElementById('btn-skip').textContent = t.skipBtn;
+}
+
+function selectOption(idx) {
+  const q = QUESTIONS[currentQ];
+  const ans = answers[currentQ];
+  if (ans.answered) return;
+  const items = document.querySelectorAll('.option-item');
+  if (q.type==='single' || q.type==='tf') {
+    ans.selected = [idx];
+    items.forEach(el => el.classList.remove('selected'));
+    items[idx].classList.add('selected');
+    submitAnswer();
+  } else {
+    const pos = ans.selected.indexOf(idx);
+    if (pos===-1) { ans.selected.push(idx); items[idx].classList.add('selected'); }
+    else { ans.selected.splice(pos,1); items[idx].classList.remove('selected'); }
+    document.getElementById('btn-next').disabled = ans.selected.length===0;
+  }
+}
+
+function submitAnswer() {
+  const t = T[lang];
+  const q = QUESTIONS[currentQ];
+  const ans = answers[currentQ];
+  ans.answered = true;
+  const correctSet = new Set(q.correct);
+  const isCorrect = q.correct.length===ans.selected.length && ans.selected.every(i=>correctSet.has(i));
+  if (isCorrect) score++;
+
+  const items = document.querySelectorAll('.option-item');
+  items.forEach((el,i) => {
+    el.classList.add('disabled');
+    const sel = ans.selected.includes(i), cor = correctSet.has(i);
+    if (sel && cor)  el.classList.add('correct');
+    else if (sel && !cor) { el.classList.remove('selected'); el.classList.add('wrong'); }
+    else if (!sel && cor) el.classList.add('missed');
+  });
+
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box show ' + (isCorrect?'correct-fb':'wrong-fb');
+  if (isCorrect) {
+    fb.textContent = t.feedCorrect;
+  } else {
+    const corrText = q.correct.map(i => q[lang].opts[i]).join(', ');
+    fb.textContent = t.feedWrong + corrText;
+  }
+  const btnNext = document.getElementById('btn-next');
+  btnNext.textContent = T[lang].nextBtn;
+  btnNext.disabled = false;
+}
+
+function skipQuestion() {
+  const ans = answers[currentQ];
+  if (!ans.answered) { ans.skipped=true; ans.answered=true; }
+  nextQuestion();
+}
+
+function nextQuestion() {
+  const q = QUESTIONS[currentQ];
+  const ans = answers[currentQ];
+  if (q.type==='multi' && !ans.answered && ans.selected.length>0) { submitAnswer(); return; }
+  currentQ++;
+  if (currentQ>=QUESTIONS.length) { endQuiz(); return; }
+  renderQuestion();
+}
+
+/* ══════════════════════════════════════════════
+   RESULTS
+════════════════════════════════════════════════ */
+function isCorrect(idx) {
+  const q = QUESTIONS[idx], a = answers[idx];
+  if (!a.answered || a.skipped) return false;
+  const cs = new Set(q.correct);
+  return q.correct.length===a.selected.length && a.selected.every(i=>cs.has(i));
+}
+
+function endQuiz() {
+  clearInterval(timerInterval);
+  const t = T[lang];
+  const total = QUESTIONS.length;
+  const wrong = answers.filter((_,i)=>answers[i].answered && !answers[i].skipped && !isCorrect(i)).length;
+  const skipped = answers.filter(a=>a.skipped||!a.answered).length;
+  const pct = Math.round(score/total*100);
+  const passed = pct>=60;
+
+  document.getElementById('score-pct').textContent = pct+'%';
+  document.getElementById('score-ring').className = 'score-ring '+(passed?'pass':'fail');
+  document.getElementById('verdict-title').textContent = passed ? t.passTitle : t.failTitle;
+  document.getElementById('result-name').textContent = studentName + t.resultOf;
+  document.getElementById('r-correct').textContent = score;
+  document.getElementById('r-wrong').textContent = wrong;
+  document.getElementById('r-skipped').textContent = skipped;
+
+  const vm = document.getElementById('verdict-msg');
+  vm.className = 'verdict-msg '+(passed?'pass':'fail');
+  vm.textContent = passed ? t.passMsg(pct) : t.failMsg(pct);
+
+  document.getElementById('btn-review').textContent  = t.reviewBtn;
+  document.getElementById('btn-restart').textContent = t.restartBtn;
+  document.getElementById('score-lbl').textContent   = t.scoreLbl;
+  document.getElementById('r-correct-lbl').textContent = t.correctLbl;
+  document.getElementById('r-wrong-lbl').textContent   = t.wrongLbl;
+  document.getElementById('r-skipped-lbl').textContent = t.skippedLbl;
+  showScreen('result-screen');
+}
+
+function showReview() { renderReview(); showScreen('review-screen'); }
+function renderReview() {
+  const t = T[lang];
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+  document.getElementById('review-title').textContent = t.reviewTitle;
+  document.getElementById('btn-back').textContent = t.backBtn;
+  QUESTIONS.forEach((q,i) => {
+    const a = answers[i];
+    const cor = isCorrect(i);
+    const skp = a.skipped || !a.answered;
+    const div = document.createElement('div');
+    div.className = 'review-card '+(skp?'rev-skipped':cor?'rev-correct':'rev-wrong');
+    const tag = skp ? t.tagSkipped : cor ? t.tagCorrect : t.tagWrong;
+    const tagC = skp?'skipped':cor?'correct':'wrong';
+    const corrAns = q.correct.map(ci=>q[lang].opts[ci]).join(', ');
+    const selAns  = a.selected.length ? a.selected.map(si=>q[lang].opts[si]).join(', ') : t.noAns;
+    div.innerHTML = `<span class="rev-tag ${tagC}">${tag}</span>
+      <div class="rev-q">${t.qLabel} ${q.id}: ${q[lang].q}</div>
+      <div class="rev-ans">${t.yourAns}<strong>${selAns}</strong></div>
+      ${!cor?`<div class="rev-ans">${t.correctAns}<strong>${corrAns}</strong></div>`:''}`;
+    list.appendChild(div);
+  });
+}
+
+function showResult() { showScreen('result-screen'); }
+function restartQuiz() { clearInterval(timerInterval); showScreen('start-screen'); }
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// init
+applyLangUI();
+</script>
+</body>
+</html>
